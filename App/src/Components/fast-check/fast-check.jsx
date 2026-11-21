@@ -2,39 +2,75 @@ import { useEffect, useState } from "react"
 import './fast-check.css'
 import AiIcon from '../../icons/ai.png'
 
-const FastCheck = function(){
+const FastCheck = function({user, SetMode}){
     const[answer, setAnswer] = useState('')
     const[reqest_text, SetReqestText] = useState('')
     const [animation, SetAnimation] = useState(false)
     const[loading, setLoading] = useState(false)
     const[message, setMessage] = useState('Здесь будет ответ')
-
+    const[error, setErrorMessage] = useState('')
 
     const GetAiResponse = async function(){
-        setLoading(true)
-
-        const data = {
-            qestion: reqest_text
-        }
         
-        try{
-            const reqest = await fetch('http://localhost:3000/users/aiqestion',{
-                method: 'POST',
-                headers: {
-                    "Content-Type" : "application/json"
-                },
-                body: JSON.stringify(data)
-            })
-            if(reqest.ok){
-                setMessage('Ответ получен')
+        if(user){
+            if(reqest_text !== ''){
+                const data = {
+                    qestion: reqest_text,
+                    email: user.email
+                }
+                setLoading(true)
+                setErrorMessage('')
+                try{
+                    setAnswer('')
+                    const reqest = await fetch('http://localhost:3000/users/aiqestion',{
+                        method: 'POST',
+                        headers: {
+                            "Content-Type" : "application/json"
+                        },
+                        body: JSON.stringify(data)
+                    })
+                    if(reqest.ok){
+                        setMessage('Ответ получен')
+                        const response = await reqest.json()
+                        setAnswer(response.answer)
+                        setLoading(false)
+                    }else{
+                        setLoading(false)
+                        setMessage('Произошла ошибка')
+                    }
+                }catch(err){
+                    console.log(err)
+                }
             }else{
-                setLoading(false)
-                setMessage('Произошла ошибка')
+                setErrorMessage('Введите запрос')
             }
-        }catch(err){
-            console.log(err)
+
+        }else{
+            SetMode('login')
         }
+
     }
+
+    const setcolor = function(){
+        switch(answer.header){
+            case 'Небезопасно': return 'Header-red'
+            case 'Нужна осторожность':  return 'Header-yelow'
+            case 'Явных признаков угрозы нет': return 'Header-green'
+            default: return 'Header-black'
+        }
+
+    }
+
+    useEffect(()=>{
+        const input_feld = document.getElementById('input-forai')
+        const handlekey = (event) => {
+            if(event.key === 'Enter'){
+                GetAiResponse()
+            }
+        }
+        input_feld.addEventListener('keydown', handlekey)
+        return () => input_feld.removeEventListener('keydown', handlekey)
+    },[GetAiResponse])
 
     useEffect(()=>{
         const callback = function(entries){
@@ -53,7 +89,8 @@ const FastCheck = function(){
             <div id="fast-check-body">
                 <div id="input-check-complex">
                     <label>Ведите имя или адрес ресурса для проверки</label>
-                    <input value={reqest_text} onChange={(e)=>{SetReqestText(e.target.value)}}></input>
+                    <input id="input-forai" value={reqest_text} onChange={(e)=>{SetReqestText(e.target.value)}}></input>
+                    <label id="error-massage">{error}</label>
                     <button onClick={GetAiResponse}>Продолжить</button>
                 </div>
                 <div id="answer-body">
@@ -66,7 +103,10 @@ const FastCheck = function(){
                         <img id="AiIocn" src={AiIcon} alt="AiIcon"></img>
                     </div>
                   : <div id="loading-complex"><label id="loading">{message}</label></div>}
-                    <label id="aianswer">{answer}</label>
+                  <div id="aianswer">
+                    <label id={setcolor()}>{answer.header}</label>
+                    <label id="explanation">{answer.explanation}</label>
+                  </div>
                 <label id="ai-mistake">ИИ может ошибатся</label>
                 </div>
                 <label id="qustion-label"></label>

@@ -39,3 +39,17 @@ export class SessionCookie{
     @Column()
     expiresAt: Date;
 }
+
+@Entity('Ai')
+export class Ai{
+    @PrimaryGeneratedColumn()
+    id: number;
+    @Column({default: new Date(0)})
+    reqestdate: Date;
+    @Column({default: ''})
+    reqesttext: string;
+    @Column({default: ''})
+    responsetext: string;
+    @Column()
+    userId: number;
+}

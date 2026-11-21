@@ -193,7 +193,7 @@ const PersonalAccount = function({SetMode,SetUser, user, auntification}){
         )
         else if(possition === 'data-info') return(
             <div className="body-info">
-                <label>Какая-то информация</label>
+                <label>История запросов</label>
                 <label></label>
                 <label></label>
                 <label></label>

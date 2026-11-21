@@ -52,7 +52,7 @@ function App() {
         <div className='conteiner'>
           <Header SetMode={SetMode}/>
           <Home/>
-          <FastCheck/>
+          <FastCheck SetMode={SetMode} user={user}/>
           <About/>
           <Popular/>
         </div>

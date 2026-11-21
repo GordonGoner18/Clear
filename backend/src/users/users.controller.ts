@@ -10,6 +10,8 @@ import { SessionServce } from './users.session.service.js';
 import type { Response, Request } from 'express';
 import { SESSION_COOKIE_NAME, SESSION_LIMIT_MS } from './constants/users.const.js';
 import 'express'
+import { reqestforai } from './dto/users.ai.dto.js';
+import { AiServise } from './users.ai.service.js';
 
 declare global {
     namespace Express {
@@ -21,7 +23,7 @@ declare global {
 
 @Controller('users')
 export class UsersController {
-    constructor(private readonly UsersService: UsersService, private readonly SendEmailSerive: SendemailService, private readonly SessionServise: SessionServce){}
+    constructor(private readonly UsersService: UsersService, private readonly SendEmailSerive: SendemailService, private readonly SessionServise: SessionServce, private readonly AiService: AiServise){}
     @Post('reg')
     CreateUser(@Body() body: createdto){
         return this.UsersService.CreateUser(body);
@@ -100,6 +102,12 @@ export class UsersController {
     @Patch('set-new-name')
     async SetNewName(@Body() body: setnewname){
         await this.UsersService.SetNewName(body)
+    }
+
+    @Post('aiqestion')
+    async AskAi(@Body() body: reqestforai){
+        const ReqestForAi = await this.AiService.ConectToAI(body)
+        return ReqestForAi
     }
 
 }
