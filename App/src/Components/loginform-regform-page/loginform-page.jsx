@@ -4,7 +4,7 @@ import openeye from "../../icons/eye-open.png"
 import closeeye from "../../icons/eye-close.png"
 import { checkEmail, checkCheckBox } from "../../utils/validation.js"
 
-const Loginform = function({SetMode, SetUser}){
+const Loginform = function({SetMode, SetUser, Getreqesthistory}){
 
     const [showPassword, setShowPassword] = useState(false)
     const [send, setSend] = useState(false)
@@ -52,6 +52,7 @@ const Loginform = function({SetMode, SetUser}){
                         setSubmit(true);
                         SetMode('prsonal-account')
                         SetUser({name: result.name, email: result.email, regdate: result.regdate, id: result.id})
+                        Getreqesthistory()
                     }else{
                         setSend(false)
                         setSubmit(false)

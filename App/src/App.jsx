@@ -16,6 +16,8 @@ import FastCheck from './Components/fast-check/fast-check.jsx'
 function App() {
   const [mode, SetMode] = useState('home')
   const [user, SetUser] = useState(null)
+  const [reqesthistory, Setreqesthistory] = useState([])
+  const [navigatin, setNavigain] = useState("first-state")
   
   const auntification = async function() {
     try{
@@ -40,11 +42,32 @@ function App() {
       return false
     }
   }
+  
+  const Getreqesthistory = async function(){
+    try{
+      const reqest = await fetch("http://localhost:3000/users/gethistory",{
+        method: 'GET',
+        headers: {
+        "Content-Type" : "application/json"
+        },
+        credentials: "include"
+      })
+      if(reqest.ok){
+        const data = await reqest.json()
+        Setreqesthistory(data)
+        console.log(data)
+        return true
+      }
+    }catch(err){
+      console.log(err)
+    }
+  }
 
   useEffect(()=>{
     auntification()
+    Getreqesthistory()
     return ()=>{}
-  },[])
+  },[mode])
   
   switch(mode){
     case 'home':
@@ -61,7 +84,7 @@ function App() {
         return(
           <div className='conteiner-personal'>
           <Header SetMode={SetMode}/>
-          <Loginform SetMode={SetMode} SetUser={SetUser} auntification={auntification}/>  
+          <Loginform Getreqesthistory={Getreqesthistory} SetMode={SetMode} SetUser={SetUser} auntification={auntification}/>  
         </div>
       )
       case 'succes-reg-message': 
@@ -82,14 +105,14 @@ function App() {
         return(
           <div className='conteiner-personal'>
             <Header SetMode={SetMode}/>
-            <RecoveryPage SetMode={SetMode}/>
+            <RecoveryPage mode={mode} navigatin={navigatin} setNavigain={setNavigain} user={user} SetMode={SetMode}/>
           </div>
         )
       case 'prsonal-account':
         return(
           <div className='conteiner-personal'>
             <Header SetMode={SetMode}/>
-            {user? <PersonalAccount SetMode={SetMode} SetUser={SetUser} user={user}/>: <Loginform SetMode={SetMode} SetUser={SetUser}/>}
+            {user? <PersonalAccount navigatin={navigatin} setNavigain={setNavigain} Setreqesthistory={Setreqesthistory} SetMode={SetMode} reqesthistory={reqesthistory} SetUser={SetUser} user={user}/>: <Loginform SetMode={SetMode} SetUser={SetUser}/>}
           </div>
         )
   }

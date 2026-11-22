@@ -42,9 +42,7 @@ const Reg = function({ SetMode }){
                         },
                         body: JSON.stringify(Userdata)
                     }
-                    
                 )
-
                 const result = await regrespose.json();
 
                 if(regrespose.ok){
@@ -54,7 +52,6 @@ const Reg = function({ SetMode }){
                     setSubmit(false)
                     setServerMessage(Array.isArray(result.message) ? result.message.join(". ") : result.message)
                 }
-                
             }catch(err){
                 console.error(err)                                   
                 setSubmit(false)                                     

@@ -15,6 +15,6 @@ export class AuthGuard implements CanActivate{
             if(!session) throw new UnauthorizedException
             request.userId = session
         }
-        return true                         
+        return true                    
     }
 }

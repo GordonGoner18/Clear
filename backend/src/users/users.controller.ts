@@ -110,4 +110,13 @@ export class UsersController {
         return ReqestForAi
     }
 
+    @Get('gethistory')
+    @UseGuards(AuthGuard)
+    async GetHistory(@Req() req: Request){
+        const token = req.cookies[SESSION_COOKIE_NAME]
+        const usershitory = await this.AiService.getaihistory(token)
+        return usershitory
+    }
+
+
 }

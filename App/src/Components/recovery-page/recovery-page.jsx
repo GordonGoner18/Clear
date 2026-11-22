@@ -1,13 +1,12 @@
-import { useEffect, useState } from "react"
+import { useEffect, useEffectEvent, useState } from "react"
 import "./recovery-page.css"
 import openeye from "../../icons/eye-open.png"
 import closeeye from "../../icons/eye-close.png"
 import { checkEmail, checkPassword } from "../../utils/validation.js"
 
-const RecoveryPage = function({SetMode}) {
+const RecoveryPage = function({SetMode, mode, user, navigatin, setNavigain}) {
     
     const [time, SetTime] = useState(0)
-    const [navigatin, setNavigain] = useState("first-state")
     const [email, setEmail] = useState("")
     const [code, setCode] = useState("")
     const [submid, setSubmit] = useState(false)
@@ -20,17 +19,25 @@ const RecoveryPage = function({SetMode}) {
 
     const backlogick = function(){
         if(navigatin === "first-state"){
-            SetMode('login')
-            setEmail('')
-            setCode('')
-            setServerMessage('')
-            setSubmit(false)
-            setErrorMessage('')
+            if(!user){
+                SetMode('login')
+                setEmail('')
+                setCode('')
+                setServerMessage('')
+                setSubmit(false)
+                setErrorMessage('')
+            }else{
+                SetMode('prsonal-account')
+            }
         } 
         else if (navigatin === 'second-state' ){
-            setNavigain('first-state')
-            setServerMessage('')
-            setErrorMessage('')
+            if(!user){
+                setNavigain('first-state')
+                setServerMessage('')
+                setErrorMessage('')
+            }else{
+                SetMode('prsonal-account')
+            }
         }
         else if (navigatin === "third-state"){
             SetMode('login')
@@ -40,7 +47,7 @@ const RecoveryPage = function({SetMode}) {
         }
     }
 
-    const SendNewPassword = async function(){
+    const SendNewPassword = async function(email){
         const data = {password: newPassword, email: email, code: code}
         const passwordError = checkPassword(newPassword, newPasswordReaped)
         if(passwordError !== ""){
@@ -61,10 +68,11 @@ const RecoveryPage = function({SetMode}) {
                         setNavigain('foth')
                     }
                     else{
-                        setServerMessage(reqest_text)
+                        setServerMessage('ошибка')
                     }
                 }
                 else{
+                    console.log(user)
                     const response = await reqest.json()
                     setErrorMessage(response.message)
                 }
@@ -74,7 +82,7 @@ const RecoveryPage = function({SetMode}) {
         }
     }
 
-    const checkcode = async function () {
+    const checkcode = async function (email) {
         if(code !== ""){
             const data = {code: code, email: email}
             try{
@@ -93,6 +101,7 @@ const RecoveryPage = function({SetMode}) {
                     if(await response === 'success'){
                         setNavigain('third-state')
                         setServerMessage('')
+                        setErrorMessage('')
                     }else if(await response === 'не верный код'){
                         setErrorMessage(await response)
                     }
@@ -113,7 +122,7 @@ const RecoveryPage = function({SetMode}) {
 
     useEffect(()=>{
         const id = setInterval(()=>{
-            if(started)
+            if(started && navigatin === 'second-state')
                 if(time !== 0) {
                     SetTime(time - 1)
                     setServerMessage(`код отправлен будет действителен в течение ${Math.trunc(time / 60)}:${String(time % 60).padStart(2, "0")}`)
@@ -131,8 +140,19 @@ const RecoveryPage = function({SetMode}) {
         setErrorMessage('')
         return () =>{}
     },[code])
+
+    useEffect(()=>{
+        if(user)
+            SendData(user.email)
+        return
+    },[])
+
+    useEffect(()=>{
+        setNavigain('first-state')
+        return
+    },[mode])
     
-    const SendData = async function(){
+    const SendData = async function(email){
         setSubmit(false)
         if(!submid && checkEmail(email) === "" && time === 0){
             const UserData = {email: email}
@@ -176,7 +196,7 @@ const RecoveryPage = function({SetMode}) {
                 <label className="message">{errorMessage}</label>
                 <div className="recovery-button-complex">
                     <label onClick={()=>{backlogick()}} className="recovery-back">Назад</label>
-                    <button className="recovery-submit" onClick={()=>{SendData()}}>Продолжить</button>
+                    <button className="recovery-submit" onClick={()=>{SendData(email)}}>Продолжить</button>
                 </div>
             </div>
         )
@@ -191,7 +211,7 @@ const RecoveryPage = function({SetMode}) {
                 <label className="message">{errorMessage}</label>
                 <div className="recovery-button-complex">
                     <label onClick={()=>{backlogick()}} className="recovery-back">Назад</label>
-                    <button onClick={()=>{checkcode()}} className="recovery-submit">Продолжить</button>
+                    <button onClick={()=>{{user ? checkcode(user.email) : checkcode(email)}}} className="recovery-submit">Продолжить</button>
                 </div>
              </div>
         )
@@ -211,7 +231,7 @@ const RecoveryPage = function({SetMode}) {
                 <label className="message">{errorMessage}</label>
                 <div className="recovery-button-complex">
                     <label onClick={()=>{backlogick()}} className="recovery-back">Назад</label>
-                    <button className="recovery-submit" onClick={()=>{SendNewPassword()}}>Продолжить</button>
+                    <button className="recovery-submit" onClick={()=>{{user ? SendNewPassword(user.email) : SendNewPassword(email)}}}>Продолжить</button>
                 </div>
             </div>
         )

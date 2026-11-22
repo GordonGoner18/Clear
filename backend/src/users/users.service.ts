@@ -90,5 +90,4 @@ export class UsersService {
         else throw new NotFoundException('пользователь не найден')
         await this.userRepository.save(user)
     }   
-    
 }

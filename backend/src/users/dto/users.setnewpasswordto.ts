@@ -15,8 +15,8 @@ export class checkpassword{
     @MaxLength(20, {message: 'max length 20 symbols'})
     @Matches(/^(?=.*[A-Za-zА-Яа-я])(?=.*\d)\S{8,20}$/, {message: 'Пароль должен содержать хотя бы одну букву и одну цифру'})
     password: string;
-    @Matches(/^[^\s@]+@[^\s@]+\.[^\s@]+$/, {message: 'неверный форма email'})
-    email?: string
+    @Matches(/^[^\s@]+@[^\s@]+\.[^\s@]+$/, {message: 'неверная форма email'})
+    email: string
 }
 
 export class setnewname{
@@ -25,7 +25,7 @@ export class setnewname{
     @MaxLength(20, {message: 'max length 20 symbols'})
     name: string;
     @IsString()
-    @Matches(/^[^\s@]+@[^\s@]+\.[^\s@]+$/, {message: 'неверный форма email'})
+    @Matches(/^[^\s@]+@[^\s@]+\.[^\s@]+$/, {message: 'неверная форма email'})
     email?: string
 }
 

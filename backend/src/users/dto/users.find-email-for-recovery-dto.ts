@@ -10,6 +10,6 @@ export class codedto{
     @IsString()
     code: string
     @IsString()
-    @Matches(/^[^\s@]+@[^\s@]+\.[^\s@]+$/, {message: 'неверный форма email'})
+    @Matches(/^[^\s@]+@[^\s@]+\.[^\s@]+$/, {message: 'неверная форма email'})
     email: string
 }
