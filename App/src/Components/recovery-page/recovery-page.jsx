@@ -3,12 +3,13 @@ import "./recovery-page.css"
 import openeye from "../../icons/eye-open.png"
 import closeeye from "../../icons/eye-close.png"
 import { checkEmail, checkPassword } from "../../utils/validation.js"
+import { checkcoderecovery as checkcode } from "../../utils/reqests.js"
 
 const RecoveryPage = function({SetMode, mode, user, navigatin, setNavigain}) {
     
     const [time, SetTime] = useState(0)
     const [email, setEmail] = useState("")
-    const [code, setCode] = useState("")
+    const [code, setCode] = useState()
     const [submid, setSubmit] = useState(false)
     const [serverMessage, setServerMessage] = useState(false)
     const [newPassword, setNewPassword] = useState('')
@@ -79,44 +80,6 @@ const RecoveryPage = function({SetMode, mode, user, navigatin, setNavigain}) {
             }catch(err){
                 setServerMessage('что-то пошло не так')
             }
-        }
-    }
-
-    const checkcode = async function (email) {
-        if(code !== ""){
-            const data = {code: code, email: email}
-            try{
-                const reqest = await fetch("http://localhost:3000/users/Recovery-Password-Code",
-                    {
-                        method: "POST",
-                        headers:{
-                            "Content-Type" : "application/json"
-                        },
-                        body: JSON.stringify(data)
-                    }
-                )
-
-                if(reqest.ok){
-                    const response = await reqest.text()
-                    if(await response === 'success'){
-                        setNavigain('third-state')
-                        setServerMessage('')
-                        setErrorMessage('')
-                    }else if(await response === 'не верный код'){
-                        setErrorMessage(await response)
-                    }
-                    else{
-                        setServerMessage('что-то пошло не так попробуйте позже')
-                    }
-                }else{
-                    const ErrorResponse = await reqest.json()
-                    setErrorMessage(ErrorResponse.message)
-                }
-            }catch(err){
-                setErrorMessage('Произошла ошибка')
-            }
-        }else{
-            setErrorMessage('введите код')
         }
     }
 
@@ -207,11 +170,11 @@ const RecoveryPage = function({SetMode, mode, user, navigatin, setNavigain}) {
                 <label className="recovery-title">Востановление пароля</label>
                 <label>Введите код</label>
                 <input className="form-input" value={code} onChange={(e)=>{setCode(e.target.value)}}></input>
-                <label onClick={()=>{SendData()}} className="message">{serverMessage}</label>
+                <label className="message">{serverMessage}</label>
                 <label className="message">{errorMessage}</label>
                 <div className="recovery-button-complex">
                     <label onClick={()=>{backlogick()}} className="recovery-back">Назад</label>
-                    <button onClick={()=>{{user ? checkcode(user.email) : checkcode(email)}}} className="recovery-submit">Продолжить</button>
+                    <button onClick={()=>{{user ? checkcode(user.email) : checkcode(email, code)}}} className="recovery-submit">Продолжить</button>
                 </div>
              </div>
         )

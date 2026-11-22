@@ -94,7 +94,7 @@ export class UsersController {
         return true
     }
 
-    @Post('edite-name')
+    @Post('check-password')
     async checkPassword(@Body() body: checkpassword){
         await this.UsersService.CheckPassword(body)
     }
@@ -118,5 +118,13 @@ export class UsersController {
         return usershitory
     }
 
+    @Post('send-reg-code')
+    async SendRegCode(@Body() body: findeamildto){
+        await this.SendEmailSerive.SendEmailForReg(body)
+    }
 
+    @Post('check-reg-code')
+    async CheckRegCode(@Body() body: codedto){
+        await this.SendEmailSerive.CheckRegCode(body)
+    }
 }

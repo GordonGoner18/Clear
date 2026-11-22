@@ -28,6 +28,18 @@ export class RecoveryPasswordCode{
     createTime: Date;
 }
 
+@Entity('RegRepository')
+export class RegCode{
+    @PrimaryGeneratedColumn()
+    id: number;
+    @Column()
+    code: string;
+    @Column({unique: true})
+    email: string;
+    @Column({default: new Date(0)})
+    createTime: Date;
+}
+
 @Entity('SessionCookie')
 export class SessionCookie{
     @PrimaryGeneratedColumn()

@@ -21,6 +21,8 @@ const PersonalAccount = function ({ SetMode, SetUser, user, reqesthistory, Setre
     const [newName, setNewName] = useState('')
     const [result, setResult] = useState([])
     const [selectedItem, setSelectedItem] = useState(null)
+    const [tostepinfo, setToStepInfo] = useState({})
+    const [extaqestion, SetExtaQestion] = useState(false)
 
     const word = [
         {
@@ -162,7 +164,56 @@ const PersonalAccount = function ({ SetMode, SetUser, user, reqesthistory, Setre
             setErrorMessage('проверте пароль')
         }
     }
+
+    const gettosetinfo = async function() {
+        const data = {email: user.email}
+        try{
+            const reqest = await fetch('http://localhost:3000/users/get-tostep-auntefication',
+                {
+                    method: 'GET',
+                    headers: {
+                        'Content' : 'application/json'
+                    },
+                    body: JSON.stringify(data),
+                    credentials: 'include'
+                }
+            )
+            if(reqest.ok){
+                setToStepInfo(await reqest.json())
+            }
+        }catch(err){
+            console.log(err)
+        }
+    }
     
+    const OnToSetpAuntefication = async function(){
+        if(checkPassword(password, password) === ''){
+            const data = {
+                email: user.email,
+                password: password
+            }
+            try{
+                const reqest = await fetch("http://localhost:3000/users/check-password",{
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(data),
+                    credentials: 'include'
+                })
+                if(reqest.ok){
+                    setPossition('to-step-auntefication')
+                }else{
+                    setErrorMessage('не верный пароль')
+                }
+            }catch (err){
+                console.log(err)
+            }
+        }else{
+            setErrorMessage('проверте пароль')
+        }
+    }
+
     const CheckPassword = async function(){
         if(checkPassword(password, password) === ''){
             const data = {
@@ -170,7 +221,7 @@ const PersonalAccount = function ({ SetMode, SetUser, user, reqesthistory, Setre
                 password: password
             }
             try{
-                const reqest = await fetch("http://localhost:3000/users/edite-name",{
+                const reqest = await fetch("http://localhost:3000/users/check-password",{
                     method: "POST",
                     headers: {
                         "Content-Type": "application/json"
@@ -254,7 +305,7 @@ const PersonalAccount = function ({ SetMode, SetUser, user, reqesthistory, Setre
                         <label onClick={()=>{setPossition('accept-password-for-edite')}} className="topic">Пароль</label>
                     </div>
                     <div className="safaty-info-cntainer">
-                        <label className="topic">Двухэтапная аунтефикация</label>
+                        <label onClick={()=>{setPossition('accept-password-for-to-step-antefication')}} className="topic">Двухэтапная аунтефикация</label>
                         <label className="info-felds"></label>
                     </div>
                     <div className="safaty-info-cntainer">
@@ -295,6 +346,22 @@ const PersonalAccount = function ({ SetMode, SetUser, user, reqesthistory, Setre
                     <label className="forget-password-label" onClick={()=>{SetMode('recovery-password')}}>Забыли пароль?</label>
                     <p className="account-message">{errorMessage}</p>
                     <button onClick={() => { delaccount() }} className="account-confirm">Подтвердить</button>
+                </div>
+            </div>
+        )
+        else if (possition === 'accept-password-for-to-step-antefication') return (
+            <div className="body-info">
+                <div id="accept-delete-form">
+                    <label>Введите пароль от аккаунта</label>
+                    <div className="password-row">
+                        <input value={password} onChange={(e) => { setPassword(e.target.value) }} className="form-input" placeholder="Введите пароль" type={showPassword ? "text" : "password"}></input>
+                        <button className="password-toggle" type="button" aria-label="Показать пароль" onClick={() => setShowPassword(!showPassword)} >
+                            <img className="password-toggle-icon" src={showPassword ? openeye : closeeye} alt=""></img>
+                        </button>
+                    </div>
+                    <label className="forget-password-label" onClick={()=>{SetMode('recovery-password')}}>Забыли пароль?</label>
+                    <p className="account-message">{errorMessage}</p>
+                    <button onClick={() => {OnToSetpAuntefication()}} className="account-confirm">Подтвердить</button>
                 </div>
             </div>
         )
@@ -343,6 +410,38 @@ const PersonalAccount = function ({ SetMode, SetUser, user, reqesthistory, Setre
                 <div id="name-change-success">
                     <label className="account-success-title">Вы успешно сменили имя</label>
                     <button className="account-success-continue" onClick={() => { setPossition('main') }}>Продолжить</button>
+                </div>
+            </div>
+        )
+        else if(possition === "to-step-auntefication")return (
+            <div>
+                <div>
+                    <label>Двухэтапная аутентификация</label>
+                    <label>{tostepinfo.status}</label>
+                    <button>{tostepinfo.status === 'on' ? Выключить : Выключить}</button>
+                </div>
+                {extaqestion && tostepinfo.status === 'on' ? <div className="exta-qestion">
+                    <label>Вы уверены что хотите выключить двухэтапную аунтификация?</label>
+                    <div>
+                        <button>Да</button>
+                        <button>Назад</button>
+                    </div>
+                </div> : ()=>{
+                    setPossition('confir-email')
+                    SetExtaQestion(false)
+                }}
+            </div>
+        )
+        else if(possition === "confir-email") return(
+            <div id="recovery-code-body">
+                <label className="recovery-title">Подтвердите почту</label>
+                <label>Введите код</label>
+                <input className="form-input" value={code} onChange={(e)=>{setCode(e.target.value)}}></input>
+                <label className="message">{serverMessage}</label>
+                <label className="message">{errorMessage}</label>
+                <div className="recovery-button-complex">
+                    <label onClick={()=>{setPossition("to-step-auntefication")}} className="recovery-back">Назад</label>
+                    <button onClick={()=>{checkcode(email)}} className="recovery-submit">Продолжить</button>
                 </div>
             </div>
         )
