@@ -23,6 +23,12 @@ const PersonalAccount = function ({ SetMode, SetUser, user, reqesthistory, Setre
     const [selectedItem, setSelectedItem] = useState(null)
     const [tostepinfo, setToStepInfo] = useState({})
     const [extaqestion, SetExtaQestion] = useState(false)
+    const [code, setCode] = useState('')
+    const [ToSetpAuntefication, SetToSetpAuntefication] = useState(false)
+    const [time, SetTime] = useState(0)
+    const [started, setStarted] = useState(false)
+    const [submid, setSubmit] = useState(false)
+    const [serverMessage, setServerMessage] = useState(false)
 
     const word = [
         {
@@ -59,6 +65,22 @@ const PersonalAccount = function ({ SetMode, SetUser, user, reqesthistory, Setre
         setSelectedItem(null)
         return
     }, [possition])
+
+    useEffect(()=>{
+        const id = setInterval(()=>{
+            if(started && possition === 'confir-email')
+                if(time !== 0) {
+                    SetTime(time - 1)
+                    setServerMessage(`код отправлен будет действителен в течение ${Math.trunc(time / 60)}:${String(time % 60).padStart(2, "0")}`)
+                }
+                else{
+                    setServerMessage('Срок действия кода истек. Нажмите чтоб отпрвить повторно')
+                    setStarted(false)
+                    setSubmit(false)
+                }
+        }, 1000)
+        return () => clearInterval(id)
+    }, [time, started])
 
     const exite = async function () {
         try {
@@ -164,36 +186,15 @@ const PersonalAccount = function ({ SetMode, SetUser, user, reqesthistory, Setre
             setErrorMessage('проверте пароль')
         }
     }
-
-    const gettosetinfo = async function() {
-        const data = {email: user.email}
-        try{
-            const reqest = await fetch('http://localhost:3000/users/get-tostep-auntefication',
-                {
-                    method: 'GET',
-                    headers: {
-                        'Content' : 'application/json'
-                    },
-                    body: JSON.stringify(data),
-                    credentials: 'include'
-                }
-            )
-            if(reqest.ok){
-                setToStepInfo(await reqest.json())
-            }
-        }catch(err){
-            console.log(err)
-        }
-    }
     
     const OnToSetpAuntefication = async function(){
         if(checkPassword(password, password) === ''){
             const data = {
+                password: password,
                 email: user.email,
-                password: password
             }
             try{
-                const reqest = await fetch("http://localhost:3000/users/check-password",{
+                const reqest = await fetch("http://localhost:3000/users/check-password-for-auth",{
                     method: "POST",
                     headers: {
                         "Content-Type": "application/json"
@@ -202,9 +203,10 @@ const PersonalAccount = function ({ SetMode, SetUser, user, reqesthistory, Setre
                     credentials: 'include'
                 })
                 if(reqest.ok){
+                    setToStepInfo(await reqest.json())
                     setPossition('to-step-auntefication')
                 }else{
-                    setErrorMessage('не верный пароль')
+                    setErrorMessage(await reqest.json().message)
                 }
             }catch (err){
                 console.log(err)
@@ -240,6 +242,86 @@ const PersonalAccount = function ({ SetMode, SetUser, user, reqesthistory, Setre
             }
         }else{
             setErrorMessage('проверте пароль')
+        }
+    }
+
+    const checkcode = async function (email, code) {
+        if(code !== ""){
+            const data = {code: code, email: email}
+            try{
+                const reqest = await fetch("http://localhost:3000/users/check-to-step-auntefication",
+                    {
+                        method: "POST",
+                        headers:{
+                            "Content-Type" : "application/json"
+                        },
+                        credentials: 'include',
+                        body: JSON.stringify(data)
+                    }
+                )
+                if(reqest.ok){
+                    const reqest = await SwithToStepAuntefication(user.email)
+                }else{
+                    const ErrorResponse = await reqest.json()
+                    setErrorMessage(ErrorResponse.message)
+                }
+            }catch(err){
+                setErrorMessage('Произошла ошибка')
+            }
+        }else{
+            setErrorMessage('введите код')
+        }
+    }
+
+    const SwithToStepAuntefication = async function (email) {
+        const data = {email: email}
+        try{
+            const reqest = await fetch("http://localhost:3000/users/switch-to-step-auntefication",
+                {
+                    method: "POST",
+                    headers:{
+                        "Content-Type" : "application/json"
+                    },
+                    credentials: 'include',
+                    body: JSON.stringify(data)
+                }
+            )
+            if(reqest.ok){
+                setToStepInfo(await reqest.json())
+                setPossition('to-step-auntefication')
+            }else{
+                const ErrorResponse = await reqest.json()
+                setErrorMessage(ErrorResponse.message)
+            }
+        }catch(err){
+            setErrorMessage('Произошла ошибка')
+        }
+    }
+
+    const sendcodeforauntefication = async function() {
+        const data = {email: user.email,}
+        try{
+            const reqest = await fetch('http://localhost:3000/users/sendletterforauntefication',{
+                method: 'POST',
+                headers:{
+                    "Content-Type" : "application/json"
+                },
+                credentials: 'include',
+                body: JSON.stringify(data)
+            })
+            if(reqest.ok){
+                setSubmit(true)
+                setStarted(true)
+                SetTime(300)
+                setErrorMessage('')
+                setServerMessage('')
+                setPossition('confir-email')
+            }else{
+                const response = await reqest.json()
+                setServerMessage(`${response.message}`)
+            }
+        }catch(err){
+            console.log(err)
         }
     }
 
@@ -414,23 +496,22 @@ const PersonalAccount = function ({ SetMode, SetUser, user, reqesthistory, Setre
             </div>
         )
         else if(possition === "to-step-auntefication")return (
-            <div>
-                <div>
-                    <label>Двухэтапная аутентификация</label>
-                    <label>{tostepinfo.status}</label>
-                    <button>{tostepinfo.status === 'on' ? Выключить : Выключить}</button>
+            <section className="two-step-card">
+                <div className="two-step-settings">
+                    <h2>Двухэтапная аутентификация</h2>
+                    <p>Статус: {tostepinfo.status ? 'Включена' : 'Выключена'}</p>
+                    <p>{tostepinfo.ondate ? `Действует с ${tostepinfo.ondate}` : ''}</p>
+                    <p>{serverMessage}</p>
+                    <button onClick={tostepinfo.status === 'on' ?()=>SetExtaQestion(true) : ()=>{sendcodeforauntefication()}}>{tostepinfo.status ? 'Выключить' : 'Включить'}</button>
                 </div>
                 {extaqestion && tostepinfo.status === 'on' ? <div className="exta-qestion">
                     <label>Вы уверены что хотите выключить двухэтапную аунтификация?</label>
                     <div>
-                        <button>Да</button>
-                        <button>Назад</button>
+                        <button onClick={sendcodeforauntefication}>Да</button>
+                        <button onClick={()=>{SetExtaQestion(false)}}>Назад</button>
                     </div>
-                </div> : ()=>{
-                    setPossition('confir-email')
-                    SetExtaQestion(false)
-                }}
-            </div>
+                </div> : null}
+            </section>
         )
         else if(possition === "confir-email") return(
             <div id="recovery-code-body">
@@ -441,7 +522,7 @@ const PersonalAccount = function ({ SetMode, SetUser, user, reqesthistory, Setre
                 <label className="message">{errorMessage}</label>
                 <div className="recovery-button-complex">
                     <label onClick={()=>{setPossition("to-step-auntefication")}} className="recovery-back">Назад</label>
-                    <button onClick={()=>{checkcode(email)}} className="recovery-submit">Продолжить</button>
+                    <button onClick={()=>{checkcode(user.email, code)}} className="recovery-submit">Продолжить</button>
                 </div>
             </div>
         )

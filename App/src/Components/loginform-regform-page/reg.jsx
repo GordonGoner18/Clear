@@ -3,7 +3,6 @@ import "./reg-login.css"
 import openeye from "../../icons/eye-open.png"
 import closeeye from "../../icons/eye-close.png"
 import { checkEmail, checkName, checkPassword, checkCheckBox } from "../../utils/validation.js"
-import { checkcode } from "../../utils/reqests.js";
 
 const Reg = function({ SetMode}){
 
@@ -60,6 +59,35 @@ const Reg = function({ SetMode}){
             }
         }
     }
+
+    const checkcode = async function (email, code) {
+    if(code !== ""){
+        const data = {code: code, email: email}
+        try{
+            const reqest = await fetch("http://localhost:3000/users/check-reg-code",
+                {
+                    method: "POST",
+                    headers:{
+                        "Content-Type" : "application/json"
+                    },
+                    body: JSON.stringify(data)
+                }
+            )
+            if(reqest.ok){
+                setServerMessage('')
+                setErrorMessage('')
+                CreatUser()
+            }else{
+                const ErrorResponse = await reqest.json()
+                setErrorMessage(ErrorResponse.message)
+            }
+        }catch(err){
+            setErrorMessage('Произошла ошибка')
+        }
+    }else{
+        setErrorMessage('введите код')
+    }
+}
 
     const SendData = async function(email){
         setSubmit(false)

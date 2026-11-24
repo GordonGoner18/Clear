@@ -12,6 +12,7 @@ import { SESSION_COOKIE_NAME, SESSION_LIMIT_MS } from './constants/users.const.j
 import 'express'
 import { reqestforai } from './dto/users.ai.dto.js';
 import { AiServise } from './users.ai.service.js';
+import { TwoStepService } from './users.twostep.service.js';
 
 declare global {
     namespace Express {
@@ -23,7 +24,7 @@ declare global {
 
 @Controller('users')
 export class UsersController {
-    constructor(private readonly UsersService: UsersService, private readonly SendEmailSerive: SendemailService, private readonly SessionServise: SessionServce, private readonly AiService: AiServise){}
+    constructor(private readonly UsersService: UsersService, private readonly SendEmailSerive: SendemailService, private readonly SessionServise: SessionServce, private readonly AiService: AiServise, private readonly TwoStepService: TwoStepService){}
     @Post('reg')
     CreateUser(@Body() body: createdto){
         return this.UsersService.CreateUser(body);
@@ -127,4 +128,39 @@ export class UsersController {
     async CheckRegCode(@Body() body: codedto){
         await this.SendEmailSerive.CheckRegCode(body)
     }
+
+    @Post('check-password-for-auth')
+    @UseGuards(AuthGuard)
+    async CheckPasswordForTwo(@Body() body: checkpassword){
+        return await this.TwoStepService.CheckPassword(body)
+    }
+
+    @Post('sendletterforauntefication')
+    @UseGuards(AuthGuard)
+    async SendLetterForTwo(@Body() body: findeamildto){
+        await this.SendEmailSerive.SendEmailForTwoStep(body)
+    }
+
+    @Post("check-to-step-auntefication")
+    @UseGuards(AuthGuard)
+    async CheckCodeTwoStep(@Body() body: codedto){
+        await this.SendEmailSerive.CheckTwoCode(body)
+    }
+
+    @Post('switch-to-step-auntefication')
+    @UseGuards(AuthGuard)
+    async SwithToStepAuntefication(@Body() body: findeamildto){
+        return await this.TwoStepService.SwithToStepAuntefication(body)
+    }
+
+    @Post('tostepsauth')
+    async SendLetterForTwoSteps(@Body() body: findeamildto){
+        await this.SendEmailSerive.TwoStepsSendEmail(body)
+    }
+
+    @Post('tostepsauthcheckcode')
+    async CheckCodeTwoSteps(@Body() body: codedto){
+    return await this.SendEmailSerive.CheckTwoStepsCode(body)
+    }
+
 }

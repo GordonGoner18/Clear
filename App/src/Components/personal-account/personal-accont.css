@@ -415,3 +415,62 @@ p.personal-info-felds{
 :is(#accept-delete-form, #accept-edite-form) > .forget-password-label {
     font-size: 1rem;
 }
+.two-step-card {
+    box-sizing: border-box;
+    width: min(92%, 440px);
+    max-height: 100%;
+    overflow-y: auto;
+    margin: auto;
+    padding: clamp(20px, 4vw, 32px);
+    background: #caf0f7;
+    color: #17292d;
+    border-radius: 10px;
+    font-family: 'Oswald', sans-serif;
+}
+
+.two-step-settings,
+.two-step-card .exta-qestion {
+    display: grid;
+    gap: 16px;
+}
+
+.two-step-card h2 {
+    margin: 0;
+    font-size: clamp(24px, 3vw, 30px);
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+.two-step-card p {
+    margin: 0;
+    font-size: 20px;
+}
+
+.two-step-card button {
+    min-height: 48px;
+    padding: 8px 16px;
+    border: 1px solid #356877;
+    border-radius: 6px;
+    background: #8cf5ff;
+    color: #17292d;
+    font: inherit;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.two-step-card button:focus-visible {
+    outline: 3px solid #3035c8;
+    outline-offset: 2px;
+}
+
+.two-step-card .exta-qestion {
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid #91bac3;
+}
+
+.two-step-card .exta-qestion > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}

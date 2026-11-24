@@ -36,14 +36,14 @@ export class UsersService {
         const user = await this.userRepository.findOneBy({email: body.email})
         if(!user || !(await bcrypt.compare(body.password, user.password)))
             throw new UnauthorizedException('Неверный email или пароль');
-        return {id: user.id, name: user.name, email: user.email, regdate: user.regdate}
+        return {id: user.id, name: user.name, email: user.email, regdate: user.regdate, auntication: user.auntication}
     }
 
-    async findUserById(id: number): Promise<{id: number, name: string; email: string, regdate: Date }> {
+    async findUserById(id: number): Promise<{id: number, name: string; email: string, regdate: Date, auntication: Date | null}> {
         const user = await this.userRepository.findOneBy({id: id})
         if(!user)
             throw new NotFoundException()
-        return { id: user.id, name: user.name, email: user.email, regdate: user.regdate }
+        return { id: user.id, name: user.name, email: user.email, regdate: user.regdate, auntication: user.auntication}
     }
 
     async SetNewPassword(body: setnewpasswordto){

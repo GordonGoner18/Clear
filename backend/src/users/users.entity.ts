@@ -14,6 +14,8 @@ export class User{
     accept: boolean;
     @Column({nullable: true})
     regdate: Date;
+    @Column({type: 'timestamptz', nullable: true})
+    auntication: Date | null
 }
 
 @Entity('RecoveryPasswordCode')
@@ -30,6 +32,30 @@ export class RecoveryPasswordCode{
 
 @Entity('RegRepository')
 export class RegCode{
+    @PrimaryGeneratedColumn()
+    id: number;
+    @Column()
+    code: string;
+    @Column({unique: true})
+    email: string;
+    @Column({default: new Date(0)})
+    createTime: Date;
+}
+
+@Entity('TowRegRepository')
+export class TowStepCode{
+    @PrimaryGeneratedColumn()
+    id: number;
+    @Column()
+    code: string;
+    @Column({unique: true})
+    email: string;
+    @Column({default: new Date(0)})
+    createTime: Date;
+}
+
+@Entity('TowRegRepository')
+export class TowSteps{
     @PrimaryGeneratedColumn()
     id: number;
     @Column()
