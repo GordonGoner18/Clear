@@ -1,13 +1,36 @@
-.conteiner{
+.conteiner,
+.conteiner-personal {
     display: flex;
     flex-direction: column;
-    width: 100%;
-    height: auto;
+    min-height: 100svh;
 }
 
-.conteiner-personal{
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    height: 100%;
+.conteiner-personal {
+    gap: 1rem;
+    padding-bottom: 1rem;
+}
+
+:is(#fast-check-main-body, #about-body, #popular-qeustion-body) {
+    width: min(calc(100% - 2rem), 70rem);
+    margin: 0 auto clamp(3rem, 8vw, 7rem);
+    scroll-margin-top: 6rem;
+}
+
+:is(#welcome-label, #main-label-check, #main-about, #main-qestion-label) {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(2rem, 5vw, 4.375rem);
+    font-weight: bold;
+    line-height: 1.15;
+    color: rgb(197, 242, 255);
+    margin: 0;
+}
+
+:is(#main-about, #main-qestion-label, #main-label-check) {
+    margin-bottom: clamp(1rem, 3vw, 2rem);
+}
+
+@media (max-width: 48rem) {
+    :is(#fast-check-main-body, #about-body, #popular-qeustion-body) {
+        scroll-margin-top: 1rem;
+    }
 }

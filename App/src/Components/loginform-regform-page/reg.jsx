@@ -3,6 +3,7 @@ import "./reg-login.css"
 import openeye from "../../icons/eye-open.png"
 import closeeye from "../../icons/eye-close.png"
 import { checkEmail, checkName, checkPassword, checkCheckBox } from "../../utils/validation.js"
+import { API_BASE_URL } from '../../utils/api.js'
 
 const Reg = function({ SetMode}){
 
@@ -33,7 +34,7 @@ const Reg = function({ SetMode}){
         }
         if(firstError() === ""){
             try {
-                const regrespose = await fetch("http://localhost:3000/users/reg",
+                const regrespose = await fetch(`${API_BASE_URL}/users/reg`,
                     {
                         method: "POST",
                         headers: {
@@ -64,7 +65,7 @@ const Reg = function({ SetMode}){
     if(code !== ""){
         const data = {code: code, email: email}
         try{
-            const reqest = await fetch("http://localhost:3000/users/check-reg-code",
+            const reqest = await fetch(`${API_BASE_URL}/users/check-reg-code`,
                 {
                     method: "POST",
                     headers:{
@@ -94,7 +95,7 @@ const Reg = function({ SetMode}){
         if(!submid && checkEmail(email) === "" && time === 0){
             const UserData = {email: email}
             try{
-                const reqest = await fetch("http://localhost:3000/users/send-reg-code",
+                const reqest = await fetch(`${API_BASE_URL}/users/send-reg-code`,
                     {
                         method: "POST",
                         headers:{

@@ -3,6 +3,7 @@ import "./recovery-page.css"
 import openeye from "../../icons/eye-open.png"
 import closeeye from "../../icons/eye-close.png"
 import { checkEmail, checkPassword } from "../../utils/validation.js"
+import { API_BASE_URL } from '../../utils/api.js'
 
 const RecoveryPage = function({SetMode, mode, user, navigatin, setNavigain}) {
     
@@ -55,7 +56,7 @@ const RecoveryPage = function({SetMode, mode, user, navigatin, setNavigain}) {
         }
         else{
             try{
-                const reqest = await fetch("http://localhost:3000/users/new-password",
+                const reqest = await fetch(`${API_BASE_URL}/users/new-password`,
                     {
                         method: "PATCH",
                         headers: {"Content-Type" : "application/json"},
@@ -118,7 +119,7 @@ const RecoveryPage = function({SetMode, mode, user, navigatin, setNavigain}) {
         if(code !== ""){
             const data = {code: code, email: email}
             try{
-                const reqest = await fetch("http://localhost:3000/users/Recovery-Password-Code",
+                const reqest = await fetch(`${API_BASE_URL}/users/Recovery-Password-Code`,
                     {
                         method: "POST",
                         headers:{
@@ -157,7 +158,7 @@ const RecoveryPage = function({SetMode, mode, user, navigatin, setNavigain}) {
         if(!submid && checkEmail(email) === "" && time === 0){
             const UserData = {email: email}
             try{
-                const reqest = await fetch("http://localhost:3000/users/Recovery-Password",
+                const reqest = await fetch(`${API_BASE_URL}/users/Recovery-Password`,
                     {
                         method: "POST",
                         headers:{

@@ -1,103 +1,91 @@
-#fast-check-main-body{
+#fast-check-main-body {
     display: flex;
     flex-direction: column;
-    width: 80%;
-    height: 70vh;
-    color: white;  
-    margin: 0 auto;
-    margin-top: 15vh;
-    margin-bottom: 15vh;
-    gap: 10%;
+    color: white;
 }
 
-.acive-label-check{
-    opacity: 0;
-    animation: fadeIn 1s ease-in forwards;
-    font-weight: bold;
-    color: rgb(197, 242, 255);
-    font-size: 70px;
-    font-family: 'Oswald', sans-serif;
+.acive-label-check {
+    animation: fadeIn 1s ease-in both;
 }
 
-.pasive-label-check{
-    font-weight: bold;
-    color: rgb(197, 242, 255);
-    font-size: 70px;
-    font-family: 'Oswald', sans-serif;
-}
-
-#fast-check-body{
-    width: 100%;
-    height: 100%;
-    display: flex;
+#fast-check-body {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1.5rem, 4vw, 3rem);
+    padding: clamp(1rem, 3vw, 2.5rem);
+    border: 4px solid;
+    border-radius: 10px;
     background-color: rgb(20, 14, 134);
-    border-style: solid;
-    border-radius: 10px;
-    border-width: 5px;
 }
 
-#input-check-complex{
-    margin-top: 5%;
-    display: flex;
-    gap: 10%;
-    width: 50%;
-    height: 100%;
-    flex-direction: column;
+#qustion-label:empty,
+#error-massage:empty {
+    display: none;
 }
 
-#input-check-complex input{
-    width: 80%;
-    height: 10%;
-    margin: 0 auto;
-    border-radius: 10px;
-    cursor: pointer;
-}
-
-#input-check-complex button{
-    width: 60%;
-    height: 10%;
-    margin: 0 auto;
-    cursor: pointer;
-    border-radius: 10px;
-    background-color: rgb(0, 153, 255);
-    font-size: large;
-    color: #fbfbfb;
-}
-
-#input-check-complex label{
-    font-size: 2rem;
-    font-family: 'Oswald', sans-serif;
-    margin: 0 auto;
-}
-
-#answer-body{
-    width: 50%;
-    height: 100%;
+#input-check-complex,
+#answer-body {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 1rem;
+    min-width: 0;
 }
 
-#aianswer{
-    width: 80%;
-    height: 60%;
-    display: flex;
-    flex-direction: column;
-    background-color: rgb(255, 255, 255);
-    border-radius: 10px;
-    border-style: solid;
-    border-width: 3px;
-    border-color: black;
-    color: black;
-    gap: 5%;
+#input-check-complex label {
+    font: clamp(1.375rem, 3vw, 2rem) / 1.3 'Oswald', sans-serif;
 }
 
-#loading-complex{
-    display: flex;
-    gap: 5px;
+#input-check-complex input,
+#input-check-complex button {
     width: 100%;
-    height: 10%;
-    margin-top: 12%;
+    min-height: 48px;
+    padding: .5rem .75rem;
+    border-radius: 10px;
+    font: inherit;
+}
+
+#input-check-complex button {
+    cursor: pointer;
+    background-color: #006cae;
+    color: white;
+}
+
+#input-check-complex #error-massage {
+    color: #ffcfcb;
+    font-size: 1.125rem;
+}
+
+#loading-complex {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+#aianswer {
+    display: flex;
+    flex-direction: column;
+    gap: .75rem;
+    min-height: 10rem;
+    padding: 1rem;
+    overflow-wrap: anywhere;
+    background: white;
+    color: black;
+    border-radius: 10px;
+    border: 3px solid black;
+}
+
+#aianswer label:first-child {
+    font: clamp(1.375rem, 3vw, 2rem) / 1.25 'Oswald', sans-serif;
+}
+
+#Header-yelow { color: #805a00; }
+#Header-red { color: #b32020; }
+#Header-green { color: green; }
+
+@media (max-width: 48rem) {
+    #fast-check-body {
+        grid-template-columns: minmax(0, 1fr);
+    }
 }
 
 #AiIocn{
@@ -119,52 +107,6 @@
 #dots3{
     animation: rise-down 1.5s 0.4s linear infinite;
     position: relative;
-}
-
-#aianswer #Header-black{
-    font-family: 'Oswald', sans-serif;
-    font-size: 2rem;
-    color: #000;
-    width: 90%;
-    height: auto;
-}
-#aianswer #Header-yelow{
-    font-family: 'Oswald', sans-serif;
-    font-size: 2rem;
-    color: rgb(255, 221, 0);
-    width: 90%;
-    height: auto;
-    margin: 0 auto;
-}
-#aianswer #Header-red{
-    font-family: 'Oswald', sans-serif;
-    font-size: 2rem;
-    color: red;
-    width: 90%;
-    height: auto;
-    margin: 0 auto;
-}
-#aianswer #Header-green{
-    font-family: 'Oswald', sans-serif;
-    font-size: 2rem;
-    color: green;
-    width: 90%;
-    height: auto;
-    margin: 0 auto;
-}
-
-#explanation{
-    color: #000;
-    width: 90%;
-    height: auto;
-    margin: 0 auto;
-    font-weight: 500;
-    font-size: 1.5rem;
-}
-
-#input-check-complex #error-massage{
-    color: red;
-    font-size: 1.5rem;
 }
 
 @keyframes rise-down{

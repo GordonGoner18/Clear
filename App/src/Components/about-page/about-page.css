@@ -1,45 +1,35 @@
-:where(#about-body) > p{
-    color: white;
-    font-size: 1.5rem;
-}
-
-#email-complex label{
-    color: rgb(254, 254, 254);
-    font-size: 1.5rem;
-}
-
-#about-body{
+#about-body {
     display: flex;
-    width: 80%;
-    height: 50%;
     flex-direction: column;
-    margin: 0 auto;
-    margin-bottom: 15%;
+    gap: 1rem;
 }
 
-#about-body a{
-    text-decoration: none;
-    color: blue;
-    font-size: 1.5rem;
+#about-body p,
+#email-complex {
+    margin: 0;
 }
 
-.main-active{
-    opacity: 0;
-    animation: fadeIn 1s ease-in forwards;
-    font-weight: bold;
-    color: rgb(197, 242, 255);
-    font-size: 70px;
-    font-family: 'Oswald', sans-serif;
+#about-body p:not(#main-about),
+#email-complex,
+#popular-qeustion-body .answer {
+    max-width: 72ch;
+    color: white;
+    font-size: clamp(1.125rem, 2vw, 1.5rem);
 }
 
-.main-passive{
-    font-weight: bold;
-    color: rgb(197, 242, 255);
-    font-size: 70px;
-    font-family: 'Oswald', sans-serif;
-}
-
-#email-complex{
+#email-complex,
+#email-qestion-complex {
     display: flex;
-    gap: 1%;
+    flex-wrap: wrap;
+    gap: .25rem .5rem;
+    overflow-wrap: anywhere;
+}
+
+#email-complex a,
+#email-qestion-complex a {
+    color: #9acbff;
+}
+
+.main-active {
+    animation: fadeIn 1s ease-in both;
 }

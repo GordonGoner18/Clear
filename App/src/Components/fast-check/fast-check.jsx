@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react"
 import './fast-check.css'
 import AiIcon from '../../icons/ai.png'
+import { API_BASE_URL } from '../../utils/api.js'
 
 const FastCheck = function({user, SetMode}){
     const[answer, setAnswer] = useState('')
@@ -22,7 +23,7 @@ const FastCheck = function({user, SetMode}){
                 setErrorMessage('')
                 try{
                     setAnswer('')
-                    const reqest = await fetch('http://localhost:3000/users/aiqestion',{
+                    const reqest = await fetch(`${API_BASE_URL}/users/aiqestion`,{
                         method: 'POST',
                         headers: {
                             "Content-Type" : "application/json"

@@ -10,6 +10,7 @@ import seak from '../../icons/seak.png'
 import openeye from "../../icons/eye-open.png"
 import closeeye from "../../icons/eye-close.png"
 import { checkName, checkPassword } from "../../utils/validation"
+import { API_BASE_URL } from '../../utils/api.js'
 
 const PersonalAccount = function ({ SetMode, SetUser, user, reqesthistory, Setreqesthistory, setNavigain }) {
     const [possition, setPossition] = useState('main')
@@ -84,7 +85,7 @@ const PersonalAccount = function ({ SetMode, SetUser, user, reqesthistory, Setre
 
     const exite = async function () {
         try {
-            const reqest = await fetch("http://localhost:3000/users/logout", {
+            const reqest = await fetch(`${API_BASE_URL}/users/logout`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
@@ -110,7 +111,7 @@ const PersonalAccount = function ({ SetMode, SetUser, user, reqesthistory, Setre
                 email: user.email
             }
             try {
-                const reqest = await fetch("http://localhost:3000/users/edite-name", {
+                const reqest = await fetch(`${API_BASE_URL}/users/edite-name`, {
                     method: "POST",
                     headers: {
                         "Content-Type": "application/json"
@@ -139,7 +140,7 @@ const PersonalAccount = function ({ SetMode, SetUser, user, reqesthistory, Setre
             }
 
             try {
-                const reqest = await fetch("http://localhost:3000/users/set-new-name",
+                const reqest = await fetch(`${API_BASE_URL}/users/set-new-name`,
                     {
                         method: "PATCH",
                         headers: { "Content-Type": "application/json" },
@@ -164,7 +165,7 @@ const PersonalAccount = function ({ SetMode, SetUser, user, reqesthistory, Setre
                 email: user.email,
             }
             try {
-                const reqest = await fetch("http://localhost:3000/users/delete-acount", {
+                const reqest = await fetch(`${API_BASE_URL}/users/delete-acount`, {
                     method: "DELETE",
                     headers: {
                         "Content-Type": "application/json"
@@ -194,7 +195,7 @@ const PersonalAccount = function ({ SetMode, SetUser, user, reqesthistory, Setre
                 email: user.email,
             }
             try{
-                const reqest = await fetch("http://localhost:3000/users/check-password-for-auth",{
+                const reqest = await fetch(`${API_BASE_URL}/users/check-password-for-auth`,{
                     method: "POST",
                     headers: {
                         "Content-Type": "application/json"
@@ -223,7 +224,7 @@ const PersonalAccount = function ({ SetMode, SetUser, user, reqesthistory, Setre
                 password: password
             }
             try{
-                const reqest = await fetch("http://localhost:3000/users/check-password",{
+                const reqest = await fetch(`${API_BASE_URL}/users/check-password`,{
                     method: "POST",
                     headers: {
                         "Content-Type": "application/json"
@@ -249,7 +250,7 @@ const PersonalAccount = function ({ SetMode, SetUser, user, reqesthistory, Setre
         if(code !== ""){
             const data = {code: code, email: email}
             try{
-                const reqest = await fetch("http://localhost:3000/users/check-to-step-auntefication",
+                const reqest = await fetch(`${API_BASE_URL}/users/check-to-step-auntefication`,
                     {
                         method: "POST",
                         headers:{
@@ -277,7 +278,7 @@ const PersonalAccount = function ({ SetMode, SetUser, user, reqesthistory, Setre
     const sendcodeforauntefication = async function() {
         const data = {email: user.email,}
         try{
-            const reqest = await fetch('http://localhost:3000/users/sendletterforauntefication',{
+            const reqest = await fetch(`${API_BASE_URL}/users/sendletterforauntefication`,{
                 method: 'POST',
                 headers:{
                     "Content-Type" : "application/json"

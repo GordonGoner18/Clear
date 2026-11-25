@@ -3,6 +3,7 @@ import "./reg-login.css"
 import openeye from "../../icons/eye-open.png"
 import closeeye from "../../icons/eye-close.png"
 import { checkEmail, checkCheckBox } from "../../utils/validation.js"
+import { API_BASE_URL } from '../../utils/api.js'
 
 const Loginform = function({SetMode, SetUser, Getreqesthistory}){
 
@@ -36,7 +37,7 @@ const Loginform = function({SetMode, SetUser, Getreqesthistory}){
         
         if(firstError() === "" && !submid){
             try{
-                const reqest = await fetch("http://localhost:3000/users/login",
+                const reqest = await fetch(`${API_BASE_URL}/users/login`,
                     {
                         method: "POST",
                         headers: {
@@ -79,7 +80,7 @@ const Loginform = function({SetMode, SetUser, Getreqesthistory}){
             const data = {email: email, code: code}
             
             try{
-                const reqest = await fetch('http://localhost:3000/users/checkcodefortosteps',{
+                const reqest = await fetch(`${API_BASE_URL}/users/checkcodefortosteps`,{
                     method: 'POST',
                     headers: {
                         "Content-Type" : 'application/json'

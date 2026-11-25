@@ -11,6 +11,7 @@ import PersonalAccount from './Components/personal-account/personal-account.jsx'
 import About from './Components/about-page/about-page.jsx'
 import Popular from './Components/popular-question-page/popular-question.jsx'
 import FastCheck from './Components/fast-check/fast-check.jsx'
+import { API_BASE_URL } from './utils/api.js'
 
 
 function App() {
@@ -21,7 +22,7 @@ function App() {
   
   const auntification = async function() {
     try{
-        const reqest = await fetch("http://localhost:3000/users/auntification",{
+        const reqest = await fetch(`${API_BASE_URL}/users/auntification`,{
         method: "POST",
         headers: {
         "Content-Type" : "application/json"
@@ -45,7 +46,7 @@ function App() {
   
   const Getreqesthistory = async function(){
     try{
-      const reqest = await fetch("http://localhost:3000/users/gethistory",{
+      const reqest = await fetch(`${API_BASE_URL}/users/gethistory`,{
         method: 'GET',
         headers: {
         "Content-Type" : "application/json"

@@ -21,7 +21,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     }),
     TypeOrmModule.forRoot({
       type: "postgres",
-      host: "localhost",
+      host: process.env.DB_HOST ?? 'localhost',
       port: 5432,
       username: "timurp",
       database: "clear",

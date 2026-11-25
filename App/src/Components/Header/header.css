@@ -1,32 +1,49 @@
-#Header-body{
-    display: flex;
+#Header-body {
+    position: sticky;
+    top: 0;
+    z-index: 10;
     color: aliceblue;
     background-color: rgb(20, 14, 134);
-    border-bottom-left-radius: 10px;
-    border-bottom-right-radius: 10px;
-    width: 100%;
-    height: 80px;
-    justify-content: end;
-    padding-right: 15px;
-    gap: 12px;
-    align-items: center;
+    border-radius: 0 0 10px 10px;
     font-family: "Comic Relief", system-ui;
-    position: fixed top;
-    position: fixed;
-    z-index: 1000;    
 }
 
-#header-nav{
-    justify-content: end;
+#header-nav {
+    width: min(100%, 78rem);
+    min-height: 5rem;
+    margin: auto;
+    padding: .5rem 1rem;
     display: flex;
-    gap: 12px;
+    flex-wrap: wrap;
     align-items: center;
-    flex: 1;
+    gap: .25rem clamp(.75rem, 2vw, 2rem);
 }
 
-#prozrachno-label{
+#header-nav a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+}
+
+#prozrachno-label {
     font-family: 'Oswald', sans-serif;
     font-size: 30px;
     margin-right: auto;
-    margin-left: 15px;
+}
+
+@media (max-width: 48rem) {
+    #Header-body {
+        position: static;
+    }
+
+    #header-nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0 .75rem;
+        font-size: 1rem;
+    }
+
+    #prozrachno-label {
+        grid-column: 1 / -1;
+    }
 }

@@ -1,14 +1,5 @@
-.auth-login-body{
-    width: 100%;
-    max-width: 400px;
-    height: 500px;
+.auth-login-body {
     background-color: rgb(202, 240, 247);
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin: auto;
-    align-items: center;
-    border-radius: 10px;
 }
 
 .auth-title{
@@ -27,7 +18,7 @@
 }
 
 .auth-switchmode{
-    width: 80%;
+    width: min(100%, 300px);
     height: 50px;
     display: flex;
 }
@@ -39,9 +30,7 @@
 }
 
 .auth-forget-password{
-    align-self: flex-start;
-    margin-left: 50px;
-    margin-top: 60px;
+    padding: .5rem;
     font-size: 18px;
     font-family: 'Oswald', sans-serif;
     cursor: pointer;
@@ -52,7 +41,7 @@
 }
 
 .auth-continue{
-    width: 80%;
+    width: min(100%, 300px);
     height: 50px;
     font-size: 20px;
     font-family:'Oswald', sans-serif;
@@ -66,15 +55,15 @@
 }
 
 .error-message{
-    font-size: 12px;
+    font-size: 1rem;
     color: red;
     max-width: 300px;
-    max-height: 30px;
+
 }
 
 .auth-login-body > .form-input,
 .auth-login-body > .password-row {
-    width: min(90%, 300px);
+    width: min(100%, 300px);
 }
 
 .auth-login-body .password-row {
@@ -89,7 +78,7 @@
     position: absolute;
     top: 0;
     right: 0;
-    width: 40px;
+    width: 44px;
     height: 100%;
     display: grid;
     place-items: center;

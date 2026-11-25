@@ -66,7 +66,7 @@ export class SendemailService{
                 if(user && (now() - getcode.createTime.getTime()) <= CODE_LIMIT_MS && await bcrypt.compare(body.code, getcode.code)) return { id: user.id, name: user.name, email: user.email, regdate: user.regdate }
                 else if(user && (now() - getcode.createTime.getTime()) <= CODE_LIMIT_MS && !checkresult) throw new ConflictException('не верный код') 
                 else if(user && (now() - getcode.createTime.getTime()) >= CODE_LIMIT_MS && await bcrypt.compare(body.code, getcode.code)) throw new ConflictException('код просрочен')
-                else if((now() - getcode.createTime.getTime()) >= CODE_LIMIT_MS && await !bcrypt.compare(body.code, getcode.code)) throw new ConflictException('сессия истекла')
+                else if((now() - getcode.createTime.getTime()) >= CODE_LIMIT_MS) throw new ConflictException('сессия истекла')
                 else if(!user) throw new NotFoundException('пользователь не найден') 
             }else{
                 throw new ConflictException('ошибка попробуйте позже')
