@@ -260,7 +260,8 @@ const PersonalAccount = function ({ SetMode, SetUser, user, reqesthistory, Setre
                     }
                 )
                 if(reqest.ok){
-                    const reqest = await SwithToStepAuntefication(user.email)
+                    setToStepInfo(await reqest.json())
+                    setPossition('to-step-auntefication')
                 }else{
                     const ErrorResponse = await reqest.json()
                     setErrorMessage(ErrorResponse.message)
@@ -270,31 +271,6 @@ const PersonalAccount = function ({ SetMode, SetUser, user, reqesthistory, Setre
             }
         }else{
             setErrorMessage('введите код')
-        }
-    }
-
-    const SwithToStepAuntefication = async function (email) {
-        const data = {email: email}
-        try{
-            const reqest = await fetch("http://localhost:3000/users/switch-to-step-auntefication",
-                {
-                    method: "POST",
-                    headers:{
-                        "Content-Type" : "application/json"
-                    },
-                    credentials: 'include',
-                    body: JSON.stringify(data)
-                }
-            )
-            if(reqest.ok){
-                setToStepInfo(await reqest.json())
-                setPossition('to-step-auntefication')
-            }else{
-                const ErrorResponse = await reqest.json()
-                setErrorMessage(ErrorResponse.message)
-            }
-        }catch(err){
-            setErrorMessage('Произошла ошибка')
         }
     }
 

@@ -46,22 +46,20 @@ const Loginform = function({SetMode, SetUser, Getreqesthistory}){
                         body: JSON.stringify(login_data)
                     })
                     
-                    const result = await reqest.json();
-        
                     if(reqest.ok){
+                        const result = await reqest.json();
                         if(result.auntication !== null){
-                            setServerMessage('')
-                            TwoStepsAuntication()
+                            setPossition(2)
                         }else{
+                            SetMode('home')
                             setCheckBox(false);
                             setEmail("");
                             setPassword("");
                             setSubmit(true);
-                            SetMode('prsonal-account')
                             SetUser({name: result.name, email: result.email, regdate: result.regdate, auntication: result.auntication})
-                            Getreqesthistory()
                         }
                     }else{
+                        const result = await reqest.json();
                         setSend(false)
                         setSubmit(false)
                         setServerMessage(Array.isArray(result.message) ? result.message.join(". ") : result.message)
@@ -76,38 +74,12 @@ const Loginform = function({SetMode, SetUser, Getreqesthistory}){
             }
         }
         
-        const TwoStepsAuntication = async function () {
-            
-            const data = {email: email}
-            
-            try{
-                const reqest = await fetch('http://localhost:3000/users/tostepsauth',{
-                    method: 'POST',
-                    headers: {
-                        "Content-Type" : 'application/json'
-                    },
-                    credentials: 'include',
-                    body: JSON.stringify(data)
-                })
-                
-                if(reqest.ok){
-                    setPossition(2)
-                }else{
-                    const response = await reqest.json()
-                    setServerMessage(response.message)
-                }
-                
-            }catch(err){
-                console.log(err)
-            }
-        }
-        
         const checkcode = async function () {
             
             const data = {email: email, code: code}
             
             try{
-                const reqest = await fetch('http://localhost:3000/users/tostepsauthcheckcode',{
+                const reqest = await fetch('http://localhost:3000/users/checkcodefortosteps',{
                     method: 'POST',
                     headers: {
                         "Content-Type" : 'application/json'

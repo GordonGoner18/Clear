@@ -58,7 +58,7 @@ export class SendemailService{
         
         
         async CheckTwoStepsCode(body: codedto){
-            const getcode = await this.TowStepRepository.findOneBy({email: body.email})
+            const getcode = await this.TowStepsRepository.findOneBy({email: body.email})
             const user = await this.userRepository.findOneBy({email: body.email})
             const now = () => Date.now()
             if(getcode){
@@ -66,6 +66,7 @@ export class SendemailService{
                 if(user && (now() - getcode.createTime.getTime()) <= CODE_LIMIT_MS && await bcrypt.compare(body.code, getcode.code)) return { id: user.id, name: user.name, email: user.email, regdate: user.regdate }
                 else if(user && (now() - getcode.createTime.getTime()) <= CODE_LIMIT_MS && !checkresult) throw new ConflictException('не верный код') 
                 else if(user && (now() - getcode.createTime.getTime()) >= CODE_LIMIT_MS && await bcrypt.compare(body.code, getcode.code)) throw new ConflictException('код просрочен')
+                else if((now() - getcode.createTime.getTime()) >= CODE_LIMIT_MS && await !bcrypt.compare(body.code, getcode.code)) throw new ConflictException('сессия истекла')
                 else if(!user) throw new NotFoundException('пользователь не найден') 
             }else{
                 throw new ConflictException('ошибка попробуйте позже')
@@ -115,7 +116,7 @@ export class SendemailService{
             const checkresult = await bcrypt.compare(body.code, getcode.code)
             if((now() - getcode.createTime.getTime()) <= CODE_LIMIT_MS && await bcrypt.compare(body.code, getcode.code)) return
             else if((now() - getcode.createTime.getTime()) <= CODE_LIMIT_MS && !checkresult) throw new ConflictException('не верный код') 
-            else if((now() - getcode.createTime.getTime()) >= CODE_LIMIT_MS && await bcrypt.compare(body.code, getcode.code)) throw new ConflictException('код просрочен')
+            else if((now() - getcode.createTime.getTime()) >= CODE_LIMIT_MS) throw new ConflictException('код просрочен')
         }else{
             throw new ConflictException('ошибка попробуйте позже')
         }
@@ -163,7 +164,7 @@ export class SendemailService{
             const checkresult = await bcrypt.compare(body.code, getcode.code)
             if((now() - getcode.createTime.getTime()) <= CODE_LIMIT_MS && await bcrypt.compare(body.code, getcode.code)) return
             else if((now() - getcode.createTime.getTime()) <= CODE_LIMIT_MS && !checkresult) throw new ConflictException('не верный код') 
-            else if((now() - getcode.createTime.getTime()) >= CODE_LIMIT_MS && await bcrypt.compare(body.code, getcode.code)) throw new ConflictException('код просрочен')
+            else if((now() - getcode.createTime.getTime()) >= CODE_LIMIT_MS) throw new ConflictException('код просрочен')
         }else{
             throw new ConflictException('ошибка попробуйте позже')
         }

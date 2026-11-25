@@ -8,6 +8,7 @@ import { logindto } from './dto/users.logindto.js';
 import { checkpassword, setnewname, setnewpasswordto } from './dto/users.setnewpasswordto.js';
 import { CODE_LIMIT_MS } from './constants/users.const.js';
 import { SessionServce } from './users.session.service.js';
+import { findeamildto } from './dto/users.find-email-for-recovery-dto.js';
 
 @Injectable()
 export class UsersService {
@@ -36,6 +37,13 @@ export class UsersService {
         const user = await this.userRepository.findOneBy({email: body.email})
         if(!user || !(await bcrypt.compare(body.password, user.password)))
             throw new UnauthorizedException('Неверный email или пароль');
+        return {id: user.id, name: user.name, email: user.email, regdate: user.regdate, auntication: user.auntication}
+    }
+
+    async findUserbyEmail(body: findeamildto){
+        const user = await this.userRepository.findOneBy({email: body.email})
+        if(!user)
+            throw new UnauthorizedException('пользователь не найден ');
         return {id: user.id, name: user.name, email: user.email, regdate: user.regdate, auntication: user.auntication}
     }
 

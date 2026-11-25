@@ -32,16 +32,20 @@ export class UsersController {
 
     
     @Post('login')
-    @HttpCode(200)
     async Login(@Body() body: logindto, @Res({ passthrough: true }) res: Response){
         const user = await this.UsersService.findUser(body)
         const token = await this.SessionServise.CreateSession(user.id)
-        res.cookie(SESSION_COOKIE_NAME, token, {
-            httpOnly: true,
-            sameSite: 'lax',
-            expires: new Date(Date.now() + SESSION_LIMIT_MS)
-        })
-        return user
+        if(user && user.auntication !== null){
+            await this.SendEmailSerive.TwoStepsSendEmail({email: user.email})
+            return {auntication: user.auntication}
+        }else{
+            res.cookie(SESSION_COOKIE_NAME, token, {
+                httpOnly: true,
+                sameSite: 'lax',
+                expires: new Date(Date.now() + SESSION_LIMIT_MS)
+            })
+            return user
+        }
     }
 
     @Post('Recovery-Password')
@@ -145,12 +149,7 @@ export class UsersController {
     @UseGuards(AuthGuard)
     async CheckCodeTwoStep(@Body() body: codedto){
         await this.SendEmailSerive.CheckTwoCode(body)
-    }
-
-    @Post('switch-to-step-auntefication')
-    @UseGuards(AuthGuard)
-    async SwithToStepAuntefication(@Body() body: findeamildto){
-        return await this.TwoStepService.SwithToStepAuntefication(body)
+        return await this.TwoStepService.SwithToStepAuntefication({email: body.email})
     }
 
     @Post('tostepsauth')
@@ -158,9 +157,19 @@ export class UsersController {
         await this.SendEmailSerive.TwoStepsSendEmail(body)
     }
 
-    @Post('tostepsauthcheckcode')
-    async CheckCodeTwoSteps(@Body() body: codedto){
-    return await this.SendEmailSerive.CheckTwoStepsCode(body)
+    @Post('checkcodefortosteps')
+    async CheckTwoStepsCode(@Body() body: codedto, @Res({ passthrough: true }) res: Response){
+        await this.SendEmailSerive.CheckTwoStepsCode(body)
+        const user = await this.UsersService.findUserbyEmail({email: body.email})
+        if(user){
+            const token = await this.SessionServise.CreateSession(user.id)
+            res.cookie(SESSION_COOKIE_NAME, token, {
+                httpOnly: true,
+                sameSite: 'lax',
+                expires: new Date(Date.now() + SESSION_LIMIT_MS)
+            })
+            return user
+        }
     }
 
 }

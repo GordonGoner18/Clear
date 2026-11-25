@@ -139,6 +139,12 @@ const Reg = function({ SetMode}){
         return () => clearInterval(id)
     }, [time, started])
 
+    useEffect(()=>{
+        setErrorMessage('')
+        setServerMessage('')
+        return
+    },[possition])
+
     switch(possition){
         case 1:return(
             <div className="auth-login-body">
