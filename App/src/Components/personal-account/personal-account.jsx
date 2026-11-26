@@ -25,7 +25,6 @@ const PersonalAccount = function ({ SetMode, SetUser, user, reqesthistory, Setre
     const [tostepinfo, setToStepInfo] = useState({})
     const [extaqestion, SetExtaQestion] = useState(false)
     const [code, setCode] = useState('')
-    const [ToSetpAuntefication, SetToSetpAuntefication] = useState(false)
     const [time, SetTime] = useState(0)
     const [started, setStarted] = useState(false)
     const [submid, setSubmit] = useState(false)
@@ -354,10 +353,6 @@ const PersonalAccount = function ({ SetMode, SetUser, user, reqesthistory, Setre
                     </div>
                     <div className="safaty-info-cntainer">
                         <label onClick={() => { setPossition('edite-password-1') }} className="topic">Редактировать имя</label>
-                        <label className="info-felds"></label>
-                    </div>
-                    <div className="safaty-info-cntainer">
-                        <label className="topic">Редактировать email</label>
                         <label className="info-felds"></label>
                     </div>
                     <div className="safaty-info-cntainer">

@@ -1,0 +1,12 @@
+:8080 {
+    bind 127.0.0.1
+
+    handle /users/* {
+        reverse_proxy 127.0.0.1:3001
+    }
+
+    handle {
+        root * ./App/dist
+        file_server
+    }
+}

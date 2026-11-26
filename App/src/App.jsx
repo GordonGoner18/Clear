@@ -113,7 +113,7 @@ function App() {
         return(
           <div className='conteiner-personal'>
             <Header SetMode={SetMode}/>
-            {user? <PersonalAccount navigatin={navigatin} setNavigain={setNavigain} Setreqesthistory={Setreqesthistory} SetMode={SetMode} reqesthistory={reqesthistory} SetUser={SetUser} user={user}/>: <Loginform SetMode={SetMode} SetUser={SetUser}/>}
+            {user? <PersonalAccount navigatin={navigatin} setNavigain={setNavigain} Setreqesthistory={Setreqesthistory} reqesthistory={reqesthistory} SetUser={SetUser} SetMode={SetMode} user={user}/> : SetMode('login')}
           </div>
         )
   }

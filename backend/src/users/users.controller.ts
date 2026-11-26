@@ -105,6 +105,7 @@ export class UsersController {
     }
 
     @Patch('set-new-name')
+    @UseGuards(AuthGuard)
     async SetNewName(@Body() body: setnewname){
         await this.UsersService.SetNewName(body)
     }
