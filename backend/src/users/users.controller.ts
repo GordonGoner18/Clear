@@ -26,7 +26,8 @@ declare global {
 export class UsersController {
     constructor(private readonly UsersService: UsersService, private readonly SendEmailSerive: SendemailService, private readonly SessionServise: SessionServce, private readonly AiService: AiServise, private readonly TwoStepService: TwoStepService){}
     @Post('reg')
-    CreateUser(@Body() body: createdto){
+    async CreateUser(@Body() body: createdto){
+        await this.SendEmailSerive.CheckRegCode({ email: body.email, code: body.code });
         return this.UsersService.CreateUser(body);
     }
 
@@ -34,13 +35,14 @@ export class UsersController {
     @Post('login')
     async Login(@Body() body: logindto, @Res({ passthrough: true }) res: Response){
         const user = await this.UsersService.findUser(body)
-        const token = await this.SessionServise.CreateSession(user.id)
-        if(user && user.auntication !== null){
+        if(user.auntication !== null){
             await this.SendEmailSerive.TwoStepsSendEmail({email: user.email})
             return {auntication: user.auntication}
         }else{
+            const token = await this.SessionServise.CreateSession(user.id)
             res.cookie(SESSION_COOKIE_NAME, token, {
                 httpOnly: true,
+                secure: process.env.COOKIE_SECURE === 'true',
                 sameSite: 'lax',
                 expires: new Date(Date.now() + SESSION_LIMIT_MS)
             })
@@ -100,6 +102,7 @@ export class UsersController {
     }
 
     @Post('check-password')
+    @UseGuards(AuthGuard)
     async checkPassword(@Body() body: checkpassword){
         await this.UsersService.CheckPassword(body)
     }
@@ -111,6 +114,7 @@ export class UsersController {
     }
 
     @Post('aiqestion')
+    @UseGuards(AuthGuard)
     async AskAi(@Body() body: reqestforai){
         const ReqestForAi = await this.AiService.ConectToAI(body)
         return ReqestForAi
@@ -119,9 +123,8 @@ export class UsersController {
     @Get('gethistory')
     @UseGuards(AuthGuard)
     async GetHistory(@Req() req: Request){
-        const token = req.cookies[SESSION_COOKIE_NAME]
-        const usershitory = await this.AiService.getaihistory(token)
-        return usershitory
+        if (!req.userId) throw new UnauthorizedException()
+        return this.AiService.getaihistory(req.userId)
     }
 
     @Post('send-reg-code')
@@ -166,6 +169,7 @@ export class UsersController {
             const token = await this.SessionServise.CreateSession(user.id)
             res.cookie(SESSION_COOKIE_NAME, token, {
                 httpOnly: true,
+                secure: process.env.COOKIE_SECURE === 'true',
                 sameSite: 'lax',
                 expires: new Date(Date.now() + SESSION_LIMIT_MS)
             })

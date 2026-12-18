@@ -10,6 +10,6 @@ async function bootstrap() {
   app.useGlobalPipes(new ValidationPipe({stopAtFirstError: true, whitelist: true}));
   app.enableCors({ origin: process.env.FRONTEND_ORIGIN,credentials: true });
   app.use(cookieParser())
-  await app.listen(process.env.PORT ?? 3000);
+  await app.listen(Number(process.env.PORT ?? 3000), process.env.API_HOST ?? '127.0.0.1');
 }
 await bootstrap();

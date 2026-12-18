@@ -1,0 +1,36 @@
+{
+	admin off
+	persist_config off
+}
+
+:8787 {
+	bind 127.0.0.1
+	encode zstd gzip
+	header {
+		Cache-Control "private, no-cache"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "no-referrer"
+		X-Frame-Options "DENY"
+		X-Robots-Tag "noindex, nofollow"
+	}
+	basic_auth {
+		demo {$DEMO_HASH}
+	}
+	handle /users/* {
+		header Cache-Control "private, no-store"
+		request_body {
+			max_size 32KB
+		}
+		reverse_proxy 127.0.0.1:3091 {
+			header_up -Authorization
+		}
+	}
+	handle {
+		root * "{$DEMO_DIST}"
+		header /assets/* Cache-Control "private, max-age=86400, immutable"
+		try_files {path} /index.html
+		file_server {
+			precompressed br
+		}
+	}
+}

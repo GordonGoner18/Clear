@@ -1,6 +1,8 @@
 import { IsString, Matches, MaxLength, MinLength, Equals } from "class-validator";
 
 export class createdto {
+    @Matches(/^\d{6}$/, {message: "Введите шестизначный код из письма"})
+    code: string;
     @IsString()
     @MinLength(8, {message: 'min length 8 symbols'})
     @MaxLength(20, {message: 'max length 20 symbols'})

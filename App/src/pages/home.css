@@ -1,0 +1,90 @@
+.hero {
+  background: radial-gradient(ellipse at 79% 50%, var(--hero-glow) 1%, transparent 52%),
+    linear-gradient(110deg, var(--hero-start) 6%, var(--hero-end) 85%);
+  overflow: hidden;
+}
+.hero-inner { position: relative; padding-block: clamp(3rem, 5.2vw, 5rem); isolation: isolate }
+.hero-content { width: 55% }
+.hero h1 { font-size: clamp(2.35rem, 4.55vw, 3.65rem); line-height: 1.12; letter-spacing: -.052em }
+.hero h1 span { color: var(--blue) }
+.hero-art {
+  position: absolute; top: clamp(1.5rem, 3vw, 2.8rem); right: -3.2%; width: 48.5%;
+  height: auto; z-index: -1; pointer-events: none; user-select: none;
+}
+.lead { font-size: clamp(1.04rem, 1.55vw, 1.22rem); font-weight: 520; color: var(--muted); margin: 1.15rem 0 1.65rem; max-width: 30rem }
+.checker {
+  background: var(--surface); border: 1px solid var(--input-border); border-radius: 23px; padding: 1.2rem;
+  box-shadow: var(--shadow);
+}
+.checker:focus-within { border-color: var(--blue); box-shadow: 0 0 0 3px var(--selection), var(--shadow) }
+.checker textarea {
+  display: block; width: 100%; min-height: 4.2rem; padding: 0 .2rem;
+  background: transparent; border: none; outline: none; resize: vertical; font-weight: 510; font-size: 1.05rem;
+}
+.actions { display: flex; justify-content: space-between; align-items: center; gap: .6rem; margin-top: .58rem }
+.actions .text-button { padding-inline: .25rem; font-size: .94rem }
+.check-button { min-width: 10.1rem; font-size: 1.04rem }
+.examples { margin-top: 1.25rem; display: flex; align-items: center; flex-wrap: wrap; gap: .4rem .8rem; color: var(--muted); font-size: .86rem; font-weight: 620 }
+.examples button {
+  color: var(--blue); font-weight: 660; min-height: 40px;
+  text-decoration: underline dashed currentColor 1px; text-underline-offset: .32rem;
+}
+.examples button:hover { color: var(--blue-hover); text-decoration-style: solid }
+.feedback { scroll-margin-block: 1.5rem }
+.hero .error, .verdict { margin-top: 1rem }
+.verdict { padding: 1.15rem 1.25rem; background: var(--surface); border-radius: 18px; border: 1px solid var(--line) }
+.verdict { --tone: var(--warning); border-left: 5px solid var(--tone); overflow-wrap: anywhere }
+.verdict.clear { --tone: var(--success) }
+.verdict.danger { --tone: var(--danger) }
+.verdict h3 { margin: .45rem 0; color: var(--tone); display: flex; align-items: center; gap: .4rem }
+.caption, .verdict small { color: var(--muted); font-size: .87rem; font-weight: 620 }
+.verdict small { display: block; margin-top: .65rem }
+main:has(.hero) { background: var(--surface) }
+.guide { padding-block: 3rem 4rem }
+.guide h2 { text-align: center; margin-bottom: 2.2rem }
+.steps { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem }
+.steps li { display: grid; column-gap: .95rem; grid-template-columns: auto 1fr; align-content: start }
+.step-icon {
+  grid-row: span 2; background: var(--soft); color: var(--blue); display: grid; place-items: center;
+  width: 3.2rem; height: 3.2rem; border-radius: 17px;
+}
+.steps li:nth-child(2) .step-icon { background: var(--violet-bg); color: var(--violet) }
+.steps li:nth-child(3) .step-icon { background: var(--teal-bg); color: var(--teal) }
+.steps h3 { margin: .15rem 0 .52rem; font-size: 1.18rem }
+.steps p { color: var(--muted); font-size: .96rem }
+@media (max-width: 1100px) {
+  .hero-art { top: 4.8rem; width: 46% }
+  .steps { gap: 1.2rem }
+  .steps li { display: block }
+  .step-icon { margin-bottom: 1rem }
+}
+@media (max-width: 850px) {
+  .hero-content { width: 100% }
+  .hero-art { width: 36%; top: 1rem; right: -2% }
+  .hero h1 { font-size: clamp(1.95rem, 5.5vw, 2.65rem) }
+  .lead { max-width: 63% }
+  .hero-inner { padding-block: 2.4rem }
+}
+@media (max-width: 670px) {
+  .wrap { width: 90% }
+  .hero h1 { font-size: clamp(1.76rem, 7.7vw, 2.5rem) }
+  .hero-inner { padding-block: 2.4rem 1.85rem }
+  .hero-art { width: min(30%, 136px); top: 1.2rem; right: -5% }
+  .lead { font-size: 1.05rem; margin: 1rem 0 1.35rem; max-width: 100% }
+  .checker { padding: 1rem; border-radius: 18px }
+  .checker textarea { min-height: 5rem }
+  .check-button { min-width: 0; padding: .8rem .95rem }
+  .examples { gap: .05rem .8rem; margin-top: 1rem; font-size: .94rem }
+  .examples span { width: 100% }
+  .guide { padding-block: 2rem }
+  .guide h2 { margin-bottom: 1.5rem; text-align: left }
+  .steps { grid-template-columns: 1fr; gap: 1.5rem }
+  .steps li { display: grid }
+}
+@media (max-width: 374px) {
+  .hero-art { display: none }
+  .actions svg { display: none }
+}
+
+.check-hint { display: block; color: var(--muted); margin-top: .75rem }
+.check-hint + .examples { margin-top: .4rem }

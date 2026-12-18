@@ -1,12 +1,12 @@
-import { Injectable, NotFoundException } from "@nestjs/common";
+import { Injectable, ServiceUnavailableException } from "@nestjs/common";
 import { InjectRepository } from "@nestjs/typeorm";
 import { Repository } from "typeorm";
-import { Ai, SessionCookie, User } from "./users.entity.js";
-import { emailforsearch, reqestforai } from "./dto/users.ai.dto.js";
+import { Ai, User } from "./users.entity.js";
+import { reqestforai } from "./dto/users.ai.dto.js";
 
 @Injectable()
 export class AiServise{
-    constructor(@InjectRepository(Ai) private AiRepository: Repository<Ai>,@InjectRepository(User) private UserRepository: Repository<User>,@InjectRepository(SessionCookie) private SessionRepositoty: Repository<SessionCookie>){}
+    constructor(@InjectRepository(Ai) private AiRepository: Repository<Ai>,@InjectRepository(User) private UserRepository: Repository<User>){}
 
     async ConectToAI(body: reqestforai){
         try{
@@ -45,20 +45,14 @@ export class AiServise{
                     return { answer }
                 }
             }
-        }catch(err){
-            console.log(err)
+        }catch{
+            throw new ServiceUnavailableException()
         }
+        throw new ServiceUnavailableException()
     }
 
-    async getaihistory(token: string){
-        const user = await this.SessionRepositoty.findOneBy({token: token})
-        const history = await this.AiRepository.findBy({userId: user?.userId})
-        if(history){
-            const userhistory = history.map(({userId, ...item}) => item)
-            return userhistory
-        }else{
-            throw new NotFoundException('ни чего не нашлось')
-        }
+    async getaihistory(userId: number) {
+        const history = await this.AiRepository.findBy({ userId })
+        return history.map(({ userId: _owner, ...item }) => item)
     }
-
 }

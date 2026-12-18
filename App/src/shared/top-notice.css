@@ -1,0 +1,46 @@
+.top-notice {
+  position: fixed;
+  z-index: 20;
+  top: calc(env(safe-area-inset-top, 0px) + 1rem);
+  inset-inline: 0;
+  margin-inline: auto;
+  width: min(32rem, calc(100% - 1.5rem));
+  max-height: 70dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--line);
+  animation: notice-in .24s ease-out;
+}
+
+.notice-close {
+  position: sticky;
+  top: .45rem;
+  float: right;
+  margin: .45rem .45rem 0 .45rem;
+  border-radius: 50%;
+  background: var(--soft);
+  color: var(--ink);
+}
+
+.top-notice .prompt {
+  padding: 1.1rem 1.2rem;
+  border-left: 6px solid var(--blue);
+}
+
+.prompt .button { margin-top: .85rem }
+
+@keyframes notice-in {
+  from { opacity: 0; transform: translateY(-18px) }
+  to { opacity: 1; transform: translateY(0) }
+}
+
+@media (max-width: 850px) {
+  .top-notice { top: calc(env(safe-area-inset-top, 0px) + 80px); max-height: min(70dvh, calc(100dvh - 100px)) }
+}
+@media (prefers-reduced-motion: reduce) {
+  .top-notice { animation: none }
+}

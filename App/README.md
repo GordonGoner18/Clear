@@ -1,16 +1,56 @@
-# React + Vite
+# Прозрачно
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Фронтенд на React, TypeScript, React Router и Vite. Для презентации можно использовать учебные примеры на главной. Ответы для них написаны заранее. Для проверки своего текста нужен аккаунт, доступ к серверу и Groq.
 
-Currently, two official plugins are available:
+## Локальный запуск
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Из корня проекта в двух терминалах запусти команды ниже. Для чистой копии предварительно выполни `npm ci` в папках `backend` и `App`.
 
-## React Compiler
+```sh
+cd backend
+npm run start:dev
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```sh
+cd App
+npm run dev
+```
 
-## Expanding the Oxlint configuration
+Открой http://localhost:5173. Для стабильной работы с сессией используй один и тот же адрес во всех вкладках.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+При пустом `VITE_API_URL` запросы идут через прокси Vite по пути `/users` на порт 3001. Этот порт задаётся в `backend/.env`. Параметры БД, почты и ключ Groq хранятся только в `backend/.env`. В браузер попадают переменные с префиксом `VITE_`.
+
+## Сценарий показа
+
+1. На главной выбери «СМС от банка». Покажи, что в разборе есть причина предупреждения и конкретное действие.
+2. Выбери «Ссылка на доставку». Объясни, почему одного адреса мало для оценки. Сервис анализирует присланный текст и не посещает сайт.
+3. Для живой проверки войди в заранее подготовленный тестовый аккаунт. Вставь вымышленное сообщение без личных данных и нажми «Проверить». Например, «Мне обещают вернуть деньги за покупку, если я продиктую код из сообщения. Как поступить?».
+4. Открой «Кабинет» → «История проверок», выбери запись. При обновлении страницы адрес раздела сохранится.
+
+До показа проверь доступность ИИ и отправку почты на тестовых данных. Учебные примеры работают и при недоступном API. Для автономного показа запусти фронтенд локально и используй только эти примеры.
+
+## Карта проекта
+
+| Папка | Назначение |
+| --- | --- |
+| `src/app` | Маршруты в App.tsx, общий Layout, сессия и проверка входа |
+| `src/features/check` | Проверка текста, учебные примеры, результат и обработка ответа ИИ |
+| `src/features/auth` | Вход, регистрация, код из письма и восстановление пароля |
+| `src/features/account` | Профиль, история, изменение имени и настройки безопасности |
+| `src/shared` | HTTP-клиент, поля форм, валидация и состояние запросов |
+| `src/pages` | Главная, информация о проекте, помощь и страница 404 |
+
+Запросы к серверу описаны в `api.ts` каждой функции. Написание полей `qestion`, `auntication`, `reqestdate` и некоторых путей соответствует существующему API.
+
+## Проверки и сборка
+
+Выполняй из `App`. Для браузерных тестов нужен установленный Google Chrome. Тесты запускают отдельный Vite на порту 5187 и подменяют ответы API. Они не отправляют писем и не изменяют базу данных.
+
+```sh
+npm run typecheck
+npm run lint
+npm test
+npm run build
+```
+
+Готовая сборка находится в `App/dist`. Для запуска через Caddy выполни `caddy run --config Caddyfile` из корня проекта и открой http://127.0.0.1:8080. При прямом переходе на вложенный адрес Caddy отдаёт `index.html`. Запросы к `/users/*` идут в Nest.

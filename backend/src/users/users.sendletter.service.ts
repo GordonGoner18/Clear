@@ -17,6 +17,10 @@ export class SendemailService{
         host: process.env.SMTP_HOST,
         port: 465,
         secure: true,
+        tls: { servername: process.env.SMTP_TLS_SERVERNAME ?? process.env.SMTP_HOST },
+        connectionTimeout: 12000,
+        greetingTimeout: 12000,
+        socketTimeout: 30000,
         auth: {
             user: process.env.SMTP_USER,
             pass: process.env.SMTP_PASS,
@@ -125,36 +129,18 @@ export class SendemailService{
     async SendEmailForReg(body: findeamildto){
         const exist = await this.userRepository.findOneBy({email:body.email})
         const codetable = await this.RegRepository.findOneBy({email: body.email})
-        const now = () => Date.now()
-        if(!exist && codetable && (now() - codetable?.createTime.getTime()) <= CODE_LIMIT_MS ){
-            const diffrens = now() - codetable.createTime.getTime()
-            throw new ConflictException(`код уже отправлен и действителен еще ${Math.trunc((CODE_LIMIT_MS - diffrens) / 1000 / 60)}:${String(Math.trunc((CODE_LIMIT_MS - diffrens) / 1000 % 60)).padStart(2, "0")}`)
-        }else if(!exist && !codetable){
-            const code = crypto.randomInt(0, 999999)
-            const CodeHash = await bcrypt.hash(String(code), 10);
-            const createTime = new Date()
-            await this.transporter.sendMail({
-                from: process.env.SMTP_USER,
-                to: body.email,
-                text: `Код для подтверждения почты ${body.email} : ${code}`,
-                subject: "Регестрация в Прозрацно"
-            })
-            await this.RegRepository.save({email: body.email, code: CodeHash, createTime: createTime})
-        }else if(!exist && codetable && (now() - codetable?.createTime.getTime()) >= CODE_LIMIT_MS){
-            await this.RegRepository.delete({email: body.email})
-            const code = crypto.randomInt(0, 999999)
-            const CodeHash = await bcrypt.hash(String(code), 10);
-            const createTime = new Date()
-            await this.RegRepository.save({email: body.email, code: CodeHash, createTime: createTime})
-            await this.transporter.sendMail({
-                from: process.env.SMTP_USER,
-                to: body.email,
-                text: `Код для подтверждения почты ${body.email} : ${code}`,
-                subject: "Регестрация в Прозрацно"
-            })
-        }else if(exist){
-            throw new ConflictException('Этот email уже используется')
-        }
+        if (exist) throw new ConflictException('Этот email уже используется')
+        const remaining = codetable ? CODE_LIMIT_MS - (Date.now() - codetable.createTime.getTime()) : 0
+        if (remaining > 0) throw new ConflictException(`Код уже отправлен. Повторите через ${Math.ceil(remaining / 1000)} с.`)
+        const code = String(crypto.randomInt(100000, 1000000))
+        const hash = await bcrypt.hash(code, 10)
+        await this.transporter.sendMail({
+            from: process.env.SMTP_USER,
+            to: body.email,
+            text: `Код для подтверждения регистрации: ${code}`,
+            subject: 'Регистрация в «Прозрачно»',
+        })
+        await this.RegRepository.save({ ...codetable, email: body.email, code: hash, createTime: new Date() })
     }
 
     async CheckRegCode(body: codedto){
